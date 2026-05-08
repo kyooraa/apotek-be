@@ -10,16 +10,19 @@ console.log('- Type of password:', typeof process.env.DB_PASSWORD);
 
 const postgreConfig: TypeOrmModuleOptions = {
   type: 'postgres',
-  host: process.env.DB_HOST || 'localhost',
+  host:
+    process.env.DB_HOST ||
+    'ep-dawn-resonance-aq32i6kp-pooler.c-8.us-east-1.aws.neon.tech',
   port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 5432,
-  username: process.env.DB_USERNAME || 'postgres',
-  password: process.env.DB_PASSWORD || 'Nasgor45', // Default fallback
-  database: process.env.DB_NAME || 'BEpiket',
+  username: process.env.DB_USERNAME || 'neondb_owner',
+  password: process.env.DB_PASSWORD || 'npg_DjbE6rOl7qhg', // Default fallback
+  database: process.env.DB_NAME || 'neondb',
   autoLoadEntities: true,
   entities: [__dirname + '/../**/*.entity.{js,ts}'],
   logging: true,
   synchronize: true, // Set true untuk development
   schema: 'public',
+  ssl: process.env.DB_PORT != null ? false : true,
   // Hapus SSL untuk localhost
 };
 
